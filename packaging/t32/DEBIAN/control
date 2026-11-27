@@ -1,0 +1,5 @@
+Package: coreutils
+Version: 0.0.1
+Architecture: t32
+Maintainer: Blackjack Development
+Description: First-pass T32 core utilities (uname)

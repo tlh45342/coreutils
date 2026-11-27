@@ -1,0 +1,17 @@
+name: Build T32 Coreutils
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: [self-hosted, Windows, t32-sdk]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build package
+        run: make deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coreutils-t32
+          path: build/coreutils-t32.deb
+          if-no-files-found: error
