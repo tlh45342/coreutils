@@ -5,7 +5,7 @@ This is not GNU coreutils. It is a generic first-pass collection of utilities fo
 ## T32 build
 
 Install t32-cc, t32-as, t32-ld, Guppy, GNU Make and Python on PATH.
-Install crt0-blackjack.o and libt32.a in ~/.local/lib/t32 (or set T32_LIBDIR).
+Install crt0-user.o and libt32.a in ~/.local/lib/t32 (or set T32_LIBDIR).
 
 Run `make deb` to create build/coreutils-t32.deb, containing /usr/bin/uname.
 Run `make clean` to remove generated files.

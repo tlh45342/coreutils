@@ -13,7 +13,7 @@ build.mkdir(exist_ok=True)
 def run(*args):
     subprocess.run([str(a) for a in args], cwd=root, check=True)
 
-for name in ('crt0-blackjack.o', 'libt32.a'):
+for name in ('crt0-user.o', 'libt32.a'):
     if not (lib / name).is_file():
         raise SystemExit('Missing SDK file: ' + str(lib / name))
 for tool in ('t32-cc', 't32-as', 't32-ld'):
@@ -21,7 +21,7 @@ for tool in ('t32-cc', 't32-as', 't32-ld'):
         raise SystemExit('Missing SDK tool on PATH: ' + tool)
 run('t32-cc', '-S', root / 'src/uname.c', '-o', build / 'uname.s')
 run('t32-as', '-f', 'obj', build / 'uname.s', '-o', build / 'uname.o')
-run('t32-ld', '-Ttext', '0x00068000', lib / 'crt0-blackjack.o',
+run('t32-ld', '-Ttext', '0x00068000', lib / 'crt0-user.o',
     build / 'uname.o', lib / 'libt32.a', '-o', build / 'uname.bin')
 if sys.argv[1] == 'deb':
     stage = build / 'stage'
